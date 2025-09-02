@@ -149,20 +149,20 @@ const FeasibilityStudyPage = () => {
                 setLoading(true);
 
                 // Fetch activity details
-                const activityResponse = await axios.get(`http://localhost:5000/api/activities/${activityId}`);
+                const activityResponse = await axios.get(`/api/activities/${activityId}`);
                 setActivity(activityResponse.data);
                 setProjectId(activityResponse.data?.projectId || null);
 
                 // Fetch project details
                 if (activityResponse.data?.projectId) {
-                    const projectResponse = await axios.get(`http://localhost:5000/api/projects/${activityResponse.data.projectId}`);
+                    const projectResponse = await axios.get(`/api/projects/${activityResponse.data.projectId}`);
                     setProject(projectResponse.data);
                 }
 
                 console.log('Activity data:', activityResponse.data);
 
                 // Fetch combined data (now includes merged specs)
-                const response = await axios.get(`http://localhost:5000/api/feasibility-study/${activityId}`);
+                const response = await axios.get(`/api/feasibility-study/${activityId}`);
 
                 console.log('Feasibility study response:', response.data);
 
@@ -181,11 +181,11 @@ const FeasibilityStudyPage = () => {
 
                 // Fetch feasibilityStudyId from latest study
                 try {
-                    const latestStudyRes = await axios.get(`http://localhost:5000/api/feasibility-study/latest/${activityId}`);
+                    const latestStudyRes = await axios.get(`/api/feasibility-study/latest/${activityId}`);
                     if (latestStudyRes.data && latestStudyRes.data._id) {
                         setFeasibilityStudyId(latestStudyRes.data._id);
                         // Fetch files from feasibility-study-files
-                        const filesRes = await axios.get(`http://localhost:5000/api/feasibility-study-files/${latestStudyRes.data._id}`);
+                        const filesRes = await axios.get(`/api/feasibility-study-files/${latestStudyRes.data._id}`);
                         setUploadedFiles(filesRes.data || []);
                     } else {
                         setFeasibilityStudyId(null);
@@ -228,7 +228,7 @@ const FeasibilityStudyPage = () => {
         formDataData.append('feasibilityStudyId', feasibilityStudyId);
         try {
             const response = await axios.post(
-                `http://localhost:5000/api/feasibility-study-files/upload`,
+                `/api/feasibility-study-files/upload`,
                 formDataData,
                 {
                     headers: {
@@ -240,7 +240,7 @@ const FeasibilityStudyPage = () => {
             setTimeout(() => setSuccessMessage(''), 3000);
             setFile(null);
             // Fetch updated file list
-            const filesRes = await axios.get(`http://localhost:5000/api/feasibility-study-files/${feasibilityStudyId}`);
+            const filesRes = await axios.get(`/api/feasibility-study-files/${feasibilityStudyId}`);
             setUploadedFiles(filesRes.data || []);
         } catch (err) {
             console.error('File upload failed!', err);
@@ -257,11 +257,11 @@ const FeasibilityStudyPage = () => {
 
     const fetchLatestFeasibilityStudy = async (activityId) => {
         try {
-            const latestStudyRes = await axios.get(`http://localhost:5000/api/feasibility-study/latest/${activityId}`);
+            const latestStudyRes = await axios.get(`/api/feasibility-study/latest/${activityId}`);
             if (latestStudyRes.data && latestStudyRes.data._id) {
                 setFeasibilityStudyId(latestStudyRes.data._id);
                 // Fetch files from feasibility-study-files
-                const filesRes = await axios.get(`http://localhost:5000/api/feasibility-study-files/${latestStudyRes.data._id}`);
+                const filesRes = await axios.get(`/api/feasibility-study-files/${latestStudyRes.data._id}`);
                 setUploadedFiles(filesRes.data || []);
             } else {
                 setFeasibilityStudyId(null);
@@ -291,7 +291,7 @@ const FeasibilityStudyPage = () => {
             };
 
             const response = await axios.post(
-                'http://localhost:5000/api/feasibility-study',
+                '/api/feasibility-study',
                 requestData,
                 {
                     headers: {
@@ -347,7 +347,7 @@ const FeasibilityStudyPage = () => {
             console.log('Activity ID:', activityId);
 
             const response = await axios.put(
-                `http://localhost:5000/api/feasibility-study/${activityId}`,
+                `/api/feasibility-study/${activityId}`,
                 updatePayload
             );
 
@@ -376,7 +376,7 @@ const FeasibilityStudyPage = () => {
     const refreshData = async () => {
         try {
             // Fetch combined data (now includes merged specs)
-            const response = await axios.get(`http://localhost:5000/api/feasibility-study/${activityId}`);
+            const response = await axios.get(`/api/feasibility-study/${activityId}`);
 
             // Set merged specifications data with defaults
             setSubmittedData({
@@ -387,11 +387,11 @@ const FeasibilityStudyPage = () => {
 
             // Fetch feasibilityStudyId from latest study
             try {
-                const latestStudyRes = await axios.get(`http://localhost:5000/api/feasibility-study/latest/${activityId}`);
+                const latestStudyRes = await axios.get(`/api/feasibility-study/latest/${activityId}`);
                 if (latestStudyRes.data && latestStudyRes.data._id) {
                     setFeasibilityStudyId(latestStudyRes.data._id);
                     // Fetch files from feasibility-study-files
-                    const filesRes = await axios.get(`http://localhost:5000/api/feasibility-study-files/${latestStudyRes.data._id}`);
+                    const filesRes = await axios.get(`/api/feasibility-study-files/${latestStudyRes.data._id}`);
                     setUploadedFiles(filesRes.data || []);
                 } else {
                     setFeasibilityStudyId(null);
@@ -977,7 +977,7 @@ const FeasibilityStudyPage = () => {
 
                     {project.projectPicture && (
                         <img
-                            src={`http://localhost:5000${project.projectPicture}`}
+                            src={`${project.projectPicture}`}
                             alt="Product Preview"
                             style={projectImageStyle}
                         />
@@ -1077,7 +1077,7 @@ const FeasibilityStudyPage = () => {
                                         }}>
                                             <span>{file.filename}</span>
                                             <a
-                                                href={`http://localhost:5000${file.path}`}
+                                                href={`${file.path}`}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 style={{

@@ -9,7 +9,7 @@ export const ProjectProvider = ({ children }) => {
 
     const addProject = async (projectData) => {
         try {
-            const res = await axios.post('http://localhost:5000/api/projects', projectData);
+            const res = await axios.post('/api/projects', projectData);
             setProjects((prev) => [...prev, res.data]);
         } catch (err) {
             console.error('Error adding project:', err);

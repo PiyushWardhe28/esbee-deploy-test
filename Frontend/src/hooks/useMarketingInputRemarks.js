@@ -12,7 +12,7 @@ const useMarketingInputRemarks = (projectId, specificationType) => {
         try {
             let token = localStorage.getItem('token');
             if (!token) token = sessionStorage.getItem('token');
-            const response = await axios.get('http://localhost:5000/api/remarks/marketing-input/all', {
+            const response = await axios.get('/api/remarks/marketing-input/all', {
                 params: { specificationType, projectId },
                 headers: {
                     'Authorization': `Bearer ${token}`
@@ -38,7 +38,7 @@ const useMarketingInputRemarks = (projectId, specificationType) => {
             let token = localStorage.getItem('token');
             if (!token) token = sessionStorage.getItem('token');
             if (!token) throw new Error('Not authenticated');
-            await axios.post('http://localhost:5000/api/remarks/marketing-input', {
+            await axios.post('/api/remarks/marketing-input', {
                 specificationType,
                 remark: remarkText,
                 projectId,
@@ -71,7 +71,7 @@ const useMarketingInputRemarks = (projectId, specificationType) => {
         try {
             let token = localStorage.getItem('token');
             if (!token) token = sessionStorage.getItem('token');
-            await axios.delete(`http://localhost:5000/api/remarks/marketing-input/${id}?activityId=${projectId}`, {
+            await axios.delete(`/api/remarks/marketing-input/${id}?activityId=${projectId}`, {
                 headers: { 'Authorization': `Bearer ${token}` }
             });
             toast.success('Remark deleted.', { position: 'top-center', autoClose: 1200 });
@@ -92,7 +92,7 @@ const useMarketingInputRemarks = (projectId, specificationType) => {
         try {
             let token = localStorage.getItem('token');
             if (!token) token = sessionStorage.getItem('token');
-            await axios.put(`http://localhost:5000/api/remarks/marketing-input/${id}`, { 
+            await axios.put(`/api/remarks/marketing-input/${id}`, { 
                 remark: newText,
                 activityId: projectId // Add activityId for frozen check
             }, {

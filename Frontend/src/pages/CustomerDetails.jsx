@@ -18,7 +18,7 @@ const CustomerDetails = () => {
 
     const fetchEngineers = async () => {
         try {
-            const res = await axios.get('http://localhost:5000/api/customerdetails');
+            const res = await axios.get('/api/customerdetails');
             setEngineers(res.data);
         } catch (err) {
             console.error('❌ Error fetching Customer details:', err);
@@ -41,11 +41,11 @@ const CustomerDetails = () => {
         try {
             if (editingEngineerId) {
                 // Update existing engineer
-                await axios.put(`http://localhost:5000/api/customerdetails/${editingEngineerId}`, formData);
+                await axios.put(`/api/customerdetails/${editingEngineerId}`, formData);
                 setSuccessMessage(`Information for customer ${formData.name} has been updated successfully.`);
             } else {
                 // Add new engineer
-                await axios.post('http://localhost:5000/api/customerdetails', formData);
+                await axios.post('/api/customerdetails', formData);
                 setSuccessMessage(`Customer detail for customer ${formData.name} has been added successfully.`);
             }
             setShowForm(false);
@@ -73,7 +73,7 @@ const CustomerDetails = () => {
     const handleDelete = async (id, name) => {
         if (window.confirm(`Are you sure you want to remove engineer ${name}?`)) {
             try {
-                await axios.delete(`http://localhost:5000/api/customerdetails/${id}`);
+                await axios.delete(`/api/customerdetails/${id}`);
                 setSuccessMessage(`Engineer ${name} has been removed successfully.`);
                 fetchEngineers();
                 setTimeout(() => setSuccessMessage(''), 2000);

@@ -25,7 +25,8 @@ const FreezeUnfreezeButtons = ({ activityId, frozen, onStatusChange, activityNam
       setLoading(true);
       setError('');
       try {
-        await axios.post('http://localhost:5000/api/activities/admin-auth', { username: data.username, password: data.password });
+        // await axios.post('/api/activities/admin-auth', { username: data.username, password: data.password });
+        await axios.post('/api/activities/admin-auth', { username: data.username, password: data.password });
         setAuthData({ username: data.username, password: data.password });
         setLoading(false);
         proceed(true); // go to next step
@@ -39,7 +40,8 @@ const FreezeUnfreezeButtons = ({ activityId, frozen, onStatusChange, activityNam
       setLoading(true);
       setError('');
       try {
-        const url = `http://localhost:5000/api/activities/${activityId}/${action}`;
+        // const url = `/api/activities/${activityId}/${action}`;
+        const url = `/api/activities/${activityId}/${action}`;
         const res = await axios.post(url, { username: authData.username, password: authData.password });
         setShowModal(false);
         setAuthData(null);

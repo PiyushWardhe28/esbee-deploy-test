@@ -208,7 +208,7 @@ const DesignNDevPage = () => {
         setLoadingSavedActivities(true);
         try {
             console.log('🔍 Fetching activities for projectId:', activity.projectId);
-            const res = await axios.get(`http://localhost:5000/api/activities/designdevactivities?projectId=${activity.projectId}`);
+            const res = await axios.get(`/api/activities/designdevactivities?projectId=${activity.projectId}`);
             console.log('🔍 All saved activities for this project:', res.data);
 
             setSavedActivities(res.data);
@@ -230,17 +230,17 @@ const DesignNDevPage = () => {
         const fetchActivityAndSpecs = async () => {
             try {
                 // Fetch activity details from the old Activity model
-                const activityResponse = await axios.get(`http://localhost:5000/api/activities/${activityId}`);
+                const activityResponse = await axios.get(`/api/activities/${activityId}`);
                 setActivity(activityResponse.data);
 
                 // Fetch project details
                 if (activityResponse.data?.projectId) {
-                    const projectResponse = await axios.get(`http://localhost:5000/api/projects/${activityResponse.data.projectId}`);
+                    const projectResponse = await axios.get(`/api/projects/${activityResponse.data.projectId}`);
                     setProject(projectResponse.data);
                 }
 
                 // Fetch uploaded files from the old endpoint
-                const filesResponse = await axios.get(`http://localhost:5000/api/marketing-input-files/${activityId}`);
+                const filesResponse = await axios.get(`/api/marketing-input-files/${activityId}`);
                 setUploadedFiles(filesResponse.data);
             } catch (error) {
                 console.error('Error fetching data:', error);
@@ -263,7 +263,7 @@ const DesignNDevPage = () => {
         try {
             setUploading(true);
             const res = await axios.post(
-                'http://localhost:5000/api/marketing-input-files/upload',
+                '/api/marketing-input-files/upload',
                 formData,
                 {
                     headers: {
@@ -292,7 +292,7 @@ const DesignNDevPage = () => {
 
             setLoadingActivities(true);
             try {
-                const res = await axios.get(`http://localhost:5000/api/projects/${activity.projectId}/activities`);
+                const res = await axios.get(`/api/projects/${activity.projectId}/activities`);
                 // Only get the Design and Development Plan activity
                 const designDevActivity = res.data.find(act => act.name === 'Design and Development Plan');
                 if (designDevActivity) {
@@ -435,7 +435,7 @@ const DesignNDevPage = () => {
         formData.append('field', field === 'dateSign1File' ? 'signature1' : 'signature2');
         try {
             setSignatureUploads(prev => ({ ...prev, [`${rowIdx}-${field}`]: { status: 'uploading', url: '' } }));
-            const res = await axios.post(`http://localhost:5000/api/activities/designdevactivities/${activityId}/upload-signature`, formData, {
+            const res = await axios.post(`/api/activities/designdevactivities/${activityId}/upload-signature`, formData, {
                 headers: { 'Content-Type': 'multipart/form-data' },
             });
             setSignatureUploads(prev => ({ ...prev, [`${rowIdx}-${field}`]: { status: 'success', url: res.data.file[field === 'dateSign1File' ? 'signature1' : 'signature2'] } }));
@@ -453,7 +453,7 @@ const DesignNDevPage = () => {
     useEffect(() => {
         if (savedActivities.length === 0) return;
         const ids = savedActivities.map(a => a._id).join(',');
-        axios.get(`http://localhost:5000/api/activities/designdevactivities/files?ids=${ids}`)
+        axios.get(`/api/activities/designdevactivities/files?ids=${ids}`)
             .then(res => {
                 // Map by activityId for quick lookup
                 const map = {};
@@ -479,7 +479,7 @@ const DesignNDevPage = () => {
         setSavingOrder(true);
         try {
             // Send new order (array of IDs) to backend
-            const response = await axios.put('http://localhost:5000/api/activities/designdevactivities/reorder', {
+            const response = await axios.put('/api/activities/designdevactivities/reorder', {
                 orderedIds: newOrder.map(a => a._id),
             }, {
                 headers: {
@@ -526,7 +526,7 @@ const DesignNDevPage = () => {
                 if (row.attachment) {
                     const formData = new FormData();
                     formData.append('file', row.attachment);
-                    const res = await axios.post('http://localhost:5000/api/activities/designdevactivities/upload-attachment', formData, {
+                    const res = await axios.post('/api/activities/designdevactivities/upload-attachment', formData, {
                         headers: { 'Content-Type': 'multipart/form-data' }
                     });
                     attachmentMeta = res.data.attachment;
@@ -547,7 +547,7 @@ const DesignNDevPage = () => {
                 };
             }));
             // POST to Design & Development activities endpoint
-            await axios.post('http://localhost:5000/api/activities/designdevactivities/bulk', { activities: mappedRows });
+            await axios.post('/api/activities/designdevactivities/bulk', { activities: mappedRows });
             setTableRows([]); // Clear form
             // Clear custom input state for new rows
             setCustomInputs(prev => ({
@@ -574,7 +574,7 @@ const DesignNDevPage = () => {
             if (row.attachment) {
                 const formData = new FormData();
                 formData.append('file', row.attachment);
-                const res = await axios.post('http://localhost:5000/api/activities/designdevactivities/upload-attachment', formData, {
+                const res = await axios.post('/api/activities/designdevactivities/upload-attachment', formData, {
                     headers: { 'Content-Type': 'multipart/form-data' }
                 });
                 attachmentMeta = res.data.attachment;
@@ -599,7 +599,7 @@ const DesignNDevPage = () => {
             };
 
             console.log('🔍 Saving individual activity:', activityData);
-            const response = await axios.post('http://localhost:5000/api/activities/designdevactivities', activityData);
+            const response = await axios.post('/api/activities/designdevactivities', activityData);
             console.log('✅ Activity saved successfully:', response.data);
 
             // Remove the saved row from tableRows and also remove any other rows with the same activityDetail
@@ -692,7 +692,7 @@ const DesignNDevPage = () => {
 
                     {project.projectPicture && (
                         <img
-                            src={`http://localhost:5000${project.projectPicture}`}
+                            src={`${project.projectPicture}`}
                             alt="Product Preview"
                             style={projectImageStyle}
                         />
@@ -1106,15 +1106,15 @@ const DesignNDevPage = () => {
                                                                             ) : (
                                                                                 row.attachment && row.attachment.path ? (
                                                                                     row.attachment.mimetype && row.attachment.mimetype.startsWith('image/') ? (
-                                                                                        <a href={`http://localhost:5000/${row.attachment.path}`} target="_blank" rel="noopener noreferrer">
-                                                                                            <img src={`http://localhost:5000/${row.attachment.path}`} alt={row.attachment.originalname} style={{ width: 40, height: 40, objectFit: 'cover', borderRadius: 4, boxShadow: '0 1px 4px #bbb' }} />
+                                                                                        <a href={`/${row.attachment.path}`} target="_blank" rel="noopener noreferrer">
+                                                                                            <img src={`/${row.attachment.path}`} alt={row.attachment.originalname} style={{ width: 40, height: 40, objectFit: 'cover', borderRadius: 4, boxShadow: '0 1px 4px #bbb' }} />
                                                                                         </a>
                                                                                     ) : row.attachment.mimetype === 'application/pdf' ? (
-                                                                                        <a href={`http://localhost:5000/${row.attachment.path}`} target="_blank" rel="noopener noreferrer">
+                                                                                        <a href={`/${row.attachment.path}`} target="_blank" rel="noopener noreferrer">
                                                                                             <FaFilePdf style={{ fontSize: 32, color: '#d32f2f', verticalAlign: 'middle' }} />
                                                                                         </a>
                                                                                     ) : (
-                                                                                        <a href={`http://localhost:5000/${row.attachment.path}`} target="_blank" rel="noopener noreferrer">
+                                                                                        <a href={`/${row.attachment.path}`} target="_blank" rel="noopener noreferrer">
                                                                                             <FaFileAlt style={{ fontSize: 32, color: '#007755', verticalAlign: 'middle' }} />
                                                                                         </a>
                                                                                     )
@@ -1126,15 +1126,15 @@ const DesignNDevPage = () => {
                                                                     ) : (
                                                                         row.attachment && row.attachment.path ? (
                                                                             row.attachment.mimetype && row.attachment.mimetype.startsWith('image/') ? (
-                                                                                <a href={`http://localhost:5000/${row.attachment.path}`} target="_blank" rel="noopener noreferrer">
-                                                                                    <img src={`http://localhost:5000/${row.attachment.path}`} alt={row.attachment.originalname} style={{ width: 40, height: 40, objectFit: 'cover', borderRadius: 4, boxShadow: '0 1px 4px #bbb' }} />
+                                                                                <a href={`/${row.attachment.path}`} target="_blank" rel="noopener noreferrer">
+                                                                                    <img src={`/${row.attachment.path}`} alt={row.attachment.originalname} style={{ width: 40, height: 40, objectFit: 'cover', borderRadius: 4, boxShadow: '0 1px 4px #bbb' }} />
                                                                                 </a>
                                                                             ) : row.attachment.mimetype === 'application/pdf' ? (
-                                                                                <a href={`http://localhost:5000/${row.attachment.path}`} target="_blank" rel="noopener noreferrer">
+                                                                                <a href={`/${row.attachment.path}`} target="_blank" rel="noopener noreferrer">
                                                                                     <FaFilePdf style={{ fontSize: 32, color: '#d32f2f', verticalAlign: 'middle' }} />
                                                                                 </a>
                                                                             ) : (
-                                                                                <a href={`http://localhost:5000/${row.attachment.path}`} target="_blank" rel="noopener noreferrer">
+                                                                                <a href={`/${row.attachment.path}`} target="_blank" rel="noopener noreferrer">
                                                                                     <FaFileAlt style={{ fontSize: 32, color: '#007755', verticalAlign: 'middle' }} />
                                                                                 </a>
                                                                             )
@@ -1154,13 +1154,13 @@ const DesignNDevPage = () => {
                                                                                     if (editRowData.newAttachment) {
                                                                                         const formData = new FormData();
                                                                                         formData.append('file', editRowData.newAttachment);
-                                                                                        const res = await axios.post('http://localhost:5000/api/activities/designdevactivities/upload-attachment', formData, {
+                                                                                        const res = await axios.post('/api/activities/designdevactivities/upload-attachment', formData, {
                                                                                             headers: { 'Content-Type': 'multipart/form-data' }
                                                                                         });
                                                                                         updated.attachment = res.data.attachment;
                                                                                         delete updated.newAttachment;
                                                                                     }
-                                                                                    await axios.put(`http://localhost:5000/api/activities/designdevactivities/${row._id}`, updated);
+                                                                                    await axios.put(`/api/activities/designdevactivities/${row._id}`, updated);
                                                                                     setEditRowIdx(null);
                                                                                     setEditRowData(null);
                                                                                     // Clear custom input state for the edited row
@@ -1581,7 +1581,7 @@ const DesignNDevPage = () => {
                                             {new Date(file.uploadDate).toLocaleString()}
                                         </div>
                                         <a
-                                            href={`http://localhost:5000${file.path}`}
+                                            href={`${file.path}`}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             style={{
@@ -1644,7 +1644,7 @@ const DesignNDevPage = () => {
                                 setDeletingIdx(showDeleteIdx);
                                 try {
                                     const row = savedActivities[showDeleteIdx];
-                                    await axios.delete(`http://localhost:5000/api/activities/designdevactivities/${row._id}`);
+                                    await axios.delete(`/api/activities/designdevactivities/${row._id}`);
                                     setShowDeleteIdx(null);
                                     setDeletingIdx(null);
                                     fetchSavedActivities(); // <-- ensure this is called after delete

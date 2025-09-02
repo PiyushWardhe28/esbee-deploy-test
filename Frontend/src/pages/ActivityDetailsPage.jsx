@@ -147,17 +147,17 @@ const ActivityDetailsPage = () => {
         const fetchActivityAndSpecs = async () => {
             try {
                 // Fetch activity details
-                const activityResponse = await axios.get(`http://localhost:5000/api/activities/${activityId}`);
+                const activityResponse = await axios.get(`/api/activities/${activityId}`);
                 setActivity(activityResponse.data);
 
                 // Fetch project details
                 if (activityResponse.data.projectId) {
-                    const projectResponse = await axios.get(`http://localhost:5000/api/projects/${activityResponse.data.projectId}`);
+                    const projectResponse = await axios.get(`/api/projects/${activityResponse.data.projectId}`);
                     setProject(projectResponse.data);
                 }
 
                 // Fetch specifications
-                const specsResponse = await axios.get(`http://localhost:5000/api/marketing-input/${activityId}`);
+                const specsResponse = await axios.get(`/api/marketing-input/${activityId}`);
                 setSubmittedData({
                     general: specsResponse.data.general || null,
                     technical: specsResponse.data.technical || null,
@@ -165,7 +165,7 @@ const ActivityDetailsPage = () => {
                 });
 
                 // Fetch uploaded files
-                const filesResponse = await axios.get(`http://localhost:5000/api/marketing-input-files/${activityId}`);
+                const filesResponse = await axios.get(`/api/marketing-input-files/${activityId}`);
                 setUploadedFiles(filesResponse.data);
             } catch (error) {
                 console.error('Error fetching data:', error);
@@ -226,7 +226,7 @@ const ActivityDetailsPage = () => {
             console.log('🔍 Marketing Input submission - specType:', selectedSpecType);
             console.log('🔍 Marketing Input submission - data:', dataToSubmit);
 
-            const res = await fetch('http://localhost:5000/api/marketing-input', {
+            const res = await fetch('/api/marketing-input', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -287,7 +287,7 @@ const ActivityDetailsPage = () => {
         try {
             setUploading(true);
             const res = await axios.post(
-                'http://localhost:5000/api/marketing-input-files/upload',
+                '/api/marketing-input-files/upload',
                 formData,
                 {
                     headers: {
@@ -1034,7 +1034,7 @@ const ActivityDetailsPage = () => {
 
                     {project.projectPicture && (
                         <img
-                            src={`http://localhost:5000${project.projectPicture}`}
+                            src={`${project.projectPicture}`}
                             alt="Product Preview"
                             style={projectImageStyle}
                         />
@@ -1237,7 +1237,7 @@ const ActivityDetailsPage = () => {
                                             {new Date(file.uploadDate).toLocaleString()}
                                         </div>
                                         <a
-                                            href={`http://localhost:5000${file.path}`}
+                                            href={`${file.path}`}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             style={{

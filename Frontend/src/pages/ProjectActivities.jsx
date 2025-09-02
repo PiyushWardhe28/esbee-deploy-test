@@ -28,7 +28,7 @@ const ProjectActivities = () => {
             try {
                 // 1. Fetch project details
                 const projectRes = await axios.get(
-                    `http://localhost:5000/api/projects/${projectId}`,
+                    `/api/projects/${projectId}`,
                     { signal: abortController.signal }
                 );
                 if (!isMounted) return;
@@ -38,7 +38,7 @@ const ProjectActivities = () => {
                 let activitiesData = [];
                 try {
                     const response = await axios.get(
-                        `http://localhost:5000/api/projects/${projectId}/activities`,
+                        `/api/projects/${projectId}/activities`,
                         { signal: abortController.signal }
                     );
                     activitiesData = response.data;
@@ -47,7 +47,7 @@ const ProjectActivities = () => {
 
                     console.log("🔄 Falling back to legacy endpoint");
                     const legacyResponse = await axios.get(
-                        `http://localhost:5000/api/activities/project/${projectId}`,
+                        `/api/activities/project/${projectId}`,
                         { signal: abortController.signal }
                     );
                     activitiesData = legacyResponse.data;
@@ -74,7 +74,7 @@ const ProjectActivities = () => {
                     for (let i = 1; i < sortedReviews.length; i++) {
                         try {
                             await axios.delete(
-                                `http://localhost:5000/api/activities/${sortedReviews[i]._id}`,
+                                `/api/activities/${sortedReviews[i]._id}`,
                                 { signal: abortController.signal }
                             );
                             console.log(`🗑️ Deleted duplicate Design Review: ${sortedReviews[i]._id}`);
@@ -85,7 +85,7 @@ const ProjectActivities = () => {
 
                     // Refetch activities after cleanup
                     const cleanResponse = await axios.get(
-                        `http://localhost:5000/api/projects/${projectId}/activities`,
+                        `/api/projects/${projectId}/activities`,
                         { signal: abortController.signal }
                     );
                     activitiesData = cleanResponse.data;
@@ -99,7 +99,7 @@ const ProjectActivities = () => {
                 if (!hasDesignReview) {
                     try {
                         await axios.post(
-                            'http://localhost:5000/api/activities',
+                            '/api/activities',
                             {
                                 name: "Design Review",
                                 description: "Initial review/ Intermediate review/ Final review stages",
@@ -114,7 +114,7 @@ const ProjectActivities = () => {
 
                         // Refetch to get updated list with proper order
                         const updatedResponse = await axios.get(
-                            `http://localhost:5000/api/projects/${projectId}/activities`,
+                            `/api/projects/${projectId}/activities`,
                             { signal: abortController.signal }
                         );
                         activitiesData = updatedResponse.data;
@@ -122,7 +122,7 @@ const ProjectActivities = () => {
                         if (createError.response?.data?.duplicate) {
                             // Duplicate was created by another request - refetch
                             const updatedResponse = await axios.get(
-                                `http://localhost:5000/api/projects/${projectId}/activities`,
+                                `/api/projects/${projectId}/activities`,
                                 { signal: abortController.signal }
                             );
                             activitiesData = updatedResponse.data;
@@ -366,7 +366,7 @@ const ProjectActivities = () => {
 
                         {project.projectPicture && (
                             <img
-                                src={`http://localhost:5000${project.projectPicture}`}
+                                src={`${project.projectPicture}`}
                                 alt="Product Preview"
                                 style={projectImageStyle}
                             />

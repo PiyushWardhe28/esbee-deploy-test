@@ -19,7 +19,7 @@ const CFTDetails = () => {
 
     const fetchMembers = async () => {
         try {
-            const res = await axios.get('http://localhost:5000/api/cft-details');
+            const res = await axios.get('/api/cft-details');
             setMembers(res.data);
         } catch (err) {
             console.error('❌ Error fetching CFT team details:', err);
@@ -51,11 +51,11 @@ const CFTDetails = () => {
 
             if (editingMemberId) {
                 // Update existing member
-                await axios.put(`http://localhost:5000/api/cft-details/${editingMemberId}`, memberData);
+                await axios.put(`/api/cft-details/${editingMemberId}`, memberData);
                 setSuccessMessage(`Information for CFT member ${formData.name} has been updated successfully.`);
             } else {
                 // Add new member
-                await axios.post('http://localhost:5000/api/cft-details', memberData);
+                await axios.post('/api/cft-details', memberData);
                 setSuccessMessage(`CFT member ${formData.name} has been added successfully.`);
             }
 
@@ -98,7 +98,7 @@ const CFTDetails = () => {
     const handleDelete = async (id, name) => {
         if (window.confirm(`Are you sure you want to remove CFT member ${name}?`)) {
             try {
-                await axios.delete(`http://localhost:5000/api/cft-details/${id}`);
+                await axios.delete(`/api/cft-details/${id}`);
                 setSuccessMessage(`CFT member ${name} has been removed successfully.`);
                 fetchMembers();
                 setTimeout(() => setSuccessMessage(''), 2000);

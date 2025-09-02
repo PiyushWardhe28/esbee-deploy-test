@@ -15,12 +15,12 @@ const RoadmapPage = () => {
       try {
         if (projectId) {
           // Fetch specific project
-          const response = await axios.get(`http://localhost:5000/api/projects/${projectId}`);
+          const response = await axios.get(`/api/projects/${projectId}`);
           setSelectedProject(response.data);
           setProjects([response.data]);
         } else {
           // Fetch all projects (fallback)
-          const response = await axios.get('http://localhost:5000/api/projects');
+          const response = await axios.get('/api/projects');
           setProjects(response.data);
           if (response.data.length > 0) {
             setSelectedProject(response.data[0]);
@@ -219,7 +219,7 @@ const RoadmapPage = () => {
 
               {selectedProject.projectPicture && (
                 <img
-                  src={`http://localhost:5000${selectedProject.projectPicture}`}
+                  src={`${selectedProject.projectPicture}`}
                   alt="Product Preview"
                   style={{
                     width: '80px',

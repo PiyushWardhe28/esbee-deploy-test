@@ -318,8 +318,8 @@ const ProjectRunningReview = () => {
             try {
                 setLoading(true);
                 const [projectsRes, reviewsRes] = await Promise.all([
-                    axios.get('http://localhost:5000/api/projects'),
-                    axios.get('http://localhost:5000/api/project-running-reviews')
+                    axios.get('/api/projects'),
+                    axios.get('/api/project-running-reviews')
                 ]);
 
                 setProjects(projectsRes.data);
@@ -353,7 +353,7 @@ const ProjectRunningReview = () => {
             await Promise.all(
                 projects.map(async (proj) => {
                     try {
-                        const res = await axios.get(`http://localhost:5000/api/projects/${proj._id}/activities`);
+                        const res = await axios.get(`/api/projects/${proj._id}/activities`);
                         newMap[proj._id] = res.data;
                     } catch (err) {
                         console.log(`⚠️ No activities found for project ${proj._id}:`, err.message);
@@ -559,7 +559,7 @@ const ProjectRunningReview = () => {
             };
 
             const response = await axios.post(
-                'http://localhost:5000/api/project-running-reviews',
+                '/api/project-running-reviews',
                 reviewData
             );
             toast.success('Project review submitted successfully!');
@@ -666,7 +666,7 @@ const ProjectRunningReview = () => {
                 return;
             }
             const response = await axios.put(
-                `http://localhost:5000/api/project-running-reviews/${reviewId}`,
+                `/api/project-running-reviews/${reviewId}`,
                 updatedReview
             );
             toast.success('Review updated successfully!');
@@ -698,7 +698,7 @@ const ProjectRunningReview = () => {
     const handleDelete = async (reviewId, projectId) => {
         if (window.confirm('Are you sure you want to delete this review?')) {
             try {
-                await axios.delete(`http://localhost:5000/api/project-running-reviews/${reviewId}`);
+                await axios.delete(`/api/project-running-reviews/${reviewId}`);
                 toast.success('Review deleted successfully!');
                 setSubmittedReviews(prev => {
                     const updatedReviews = { ...prev };

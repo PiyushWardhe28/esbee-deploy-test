@@ -65,7 +65,7 @@ const DesignReview = () => {
         try {
             setUploading(true);
             const res = await axios.post(
-                'http://localhost:5000/api/design-review/upload-signature',
+                '/api/design-review/upload-signature',
                 formData,
                 { headers: { 'Content-Type': 'multipart/form-data' } }
             );
@@ -107,7 +107,7 @@ const DesignReview = () => {
         try {
             setUploading(true);
             const res = await axios.post(
-                'http://localhost:5000/api/design-review-files/upload',
+                '/api/design-review-files/upload',
                 formData,
                 {
                     headers: {
@@ -119,7 +119,7 @@ const DesignReview = () => {
             // Refresh the uploaded files list
             try {
                 const filesResponse = await axios.get(
-                    `http://localhost:5000/api/design-review-files/${activityId}`
+                    `/api/design-review-files/${activityId}`
                 );
                 setUploadedFiles(filesResponse.data);
             } catch (fetchError) {
@@ -152,7 +152,7 @@ const DesignReview = () => {
         const handleView = async (fileId, filename) => {
             try {
                 const response = await axios.get(
-                    `http://localhost:5000/api/design-review-files/download/${fileId}`,
+                    `/api/design-review-files/download/${fileId}`,
                     {
                         responseType: 'blob'
                     }
@@ -289,7 +289,7 @@ const DesignReview = () => {
         return (
             <div style={{ marginTop: '5px' }}>
                 <img
-                    src={`http://localhost:5000${signature}`}
+                    src={`${signature}`}
                     alt="Signature Preview"
                     style={{
                         maxWidth: '80px',
@@ -311,7 +311,7 @@ const DesignReview = () => {
         if (!activityId) return;
 
         try {
-            const response = await axios.get(`http://localhost:5000/api/design-review/activity/${activityId}`);
+            const response = await axios.get(`/api/design-review/activity/${activityId}`);
             const designReview = response.data;
 
             if (designReview) {
@@ -360,16 +360,16 @@ const DesignReview = () => {
             try {
                 if (activityId) {
                     // Fetch activity to get project ID
-                    const activityResponse = await axios.get(`http://localhost:5000/api/activities/${activityId}`);
+                    const activityResponse = await axios.get(`/api/activities/${activityId}`);
                     const projectId = activityResponse.data.projectId;
 
                     if (projectId) {
-                        const projectResponse = await axios.get(`http://localhost:5000/api/projects/${projectId}`);
+                        const projectResponse = await axios.get(`/api/projects/${projectId}`);
                         setSelectedProject(projectResponse.data);
                     }
 
                     // Fetch team members
-                    const teamResponse = await axios.get('http://localhost:5000/api/team');
+                    const teamResponse = await axios.get('/api/team');
                     setTeamMembers(teamResponse.data);
 
                     // Fetch design review data
@@ -378,7 +378,7 @@ const DesignReview = () => {
                     // Fetch uploaded files
                     try {
                         const filesResponse = await axios.get(
-                            `http://localhost:5000/api/design-review-files/${activityId}`
+                            `/api/design-review-files/${activityId}`
                         );
                         setUploadedFiles(filesResponse.data);
                     } catch (err) {
@@ -497,7 +497,7 @@ const DesignReview = () => {
             };
 
             const response = await axios.put(
-                `http://localhost:5000/api/design-review/${activityId}`,
+                `/api/design-review/${activityId}`,
                 formData
             );
 
@@ -718,7 +718,7 @@ const DesignReview = () => {
 
                                     {selectedProject.projectPicture && (
                                         <img
-                                            src={`http://localhost:5000${selectedProject.projectPicture}`}
+                                            src={`${selectedProject.projectPicture}`}
                                             alt="Product Preview"
                                             style={{
                                                 width: '80px',

@@ -25,11 +25,13 @@ const ProjectForm = ({ onClose, onSuccess }) => {
         const fetchData = async () => {
             try {
                 // Fetch engineers
-                const engineersRes = await axios.get('http://localhost:5000/api/team');
+                // const engineersRes = await axios.get('/api/team');
+                const engineersRes = await axios.get('/api/team');
                 setEngineers(engineersRes.data);
 
                 // Fetch customers
-                const customersRes = await axios.get('http://localhost:5000/api/customerdetails');
+                // const customersRes = await axios.get('/api/customerdetails');
+                const customersRes = await axios.get('/api/customerdetails');
                 setCustomers(customersRes.data);
             } catch (err) {
                 console.error('❌ Error fetching data:', err);
@@ -86,7 +88,8 @@ const ProjectForm = ({ onClose, onSuccess }) => {
                 formDataToSend.append('projectPicture', formData.projectPicture);
             }
 
-            const response = await axios.post('http://localhost:5000/api/projects', formDataToSend, {
+            // const response = await axios.post('/api/projects', formDataToSend, {
+            const response = await axios.post('/api/projects', formDataToSend, {
                 headers: {
                     'Content-Type': 'multipart/form-data'
                 }

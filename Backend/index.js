@@ -14,9 +14,27 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 
-// CORS middleware - allow your Vite frontend on localhost:5173
+// CORS middleware - allow your Vite frontend on localhost:5173 AND Vercel deployment
+const allowedOrigins = [
+  'http://localhost:5173', // Local development
+  process.env.FRONTEND_URL, // Your Vercel URL will go here
+  'https://*.vercel.app' // Allow all Vercel deployments
+].filter(Boolean); // Remove any undefined values
+
 app.use(cors({
-  origin: 'http://localhost:5173',
+  origin: function (origin, callback) {
+    // Allow requests with no origin (like mobile apps or Postman)
+    if (!origin) return callback(null, true);
+
+    if (allowedOrigins.some(allowedOrigin => {
+      return origin === allowedOrigin ||
+        (allowedOrigin.includes('*') && origin.endsWith(allowedOrigin.split('*')[1]));
+    })) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   credentials: true,
   allowedHeaders: ['Authorization', 'Content-Type']
@@ -80,7 +98,6 @@ app.use('/api/design-review', designReviewRoutes);
 app.use('/api/design-review-files', designReviewFiles);
 app.use('/api/project-running-reviews', projectRunningReviewRoutes);
 
-
 // Handle unhandled routes with clear JSON 404 (good for frontend debugging)
 app.use((req, res) => {
   res.status(404).json({ error: 'Route not found' });
@@ -99,3 +116,4 @@ mongoose.connect(mongoUri, {
 }).catch(err => console.error('❌ MongoDB connection error:', err));
 
 console.log('JWT Secret:', process.env.JWT_SECRET ? 'Loaded successfully' : 'NOT LOADED!');
+export default app;

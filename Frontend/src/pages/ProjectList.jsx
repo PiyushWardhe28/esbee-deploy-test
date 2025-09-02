@@ -11,7 +11,7 @@ const ProjectList = ({ filter = 'all' }) => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        axios.get('http://localhost:5000/api/projects')
+        axios.get('/api/projects')
             .then((res) => setProjects(res.data))
             .catch(err => console.error("❌ Error fetching projects:", err));
     }, []);
@@ -31,7 +31,7 @@ const ProjectList = ({ filter = 'all' }) => {
             await Promise.all(
                 projects.map(async (proj) => {
                     try {
-                        const res = await axios.get(`http://localhost:5000/api/projects/${proj._id}/activities`);
+                        const res = await axios.get(`/api/projects/${proj._id}/activities`);
                         newMap[proj._id] = res.data;
                     } catch (err) {
                         console.log(`⚠️ No activities found for project ${proj._id}:`, err.message);

@@ -12,7 +12,7 @@ export default function Home() {
   useEffect(() => {
     const fetchProjects = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/api/projects');
+        const res = await axios.get('/api/projects');
         setProjects(res.data);
         console.log("✅ Fetched projects:", res.data);
       } catch (err) {
@@ -33,7 +33,7 @@ export default function Home() {
   };
 
   const handleOpenImage = (imageUrl) => {
-    window.open(`http://localhost:5000${imageUrl}`, '_blank');
+    window.open(`${imageUrl}`, '_blank');
   };
 
   const handleOpenLocation = (location) => {
@@ -259,7 +259,7 @@ export default function Home() {
             {p.projectPicture && (
               <div style={imageContainerStyle}>
                 <img
-                  src={`http://localhost:5000${p.projectPicture}`}
+                  src={`${p.projectPicture}`}
                   alt="Project Preview"
                   style={projectImageStyle}
                   onClick={() => handleOpenImage(p.projectPicture)}

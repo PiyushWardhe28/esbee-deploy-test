@@ -125,7 +125,8 @@ const RoadmapTable = ({ activities: propActivities, initialYear = 2025, selected
     if (!selectedProject) return;
     
     setLoading(true);
-    axios.get("http://localhost:5000/api/activities/designdevactivities")
+    // axios.get("/api/activities/designdevactivities")
+    axios.get("/api/activities/designdevactivities")
       .then(res => {
         // Filter activities to only show those for the selected project
         const projectActivities = res.data.filter(activity => activity.projectId === selectedProject._id);

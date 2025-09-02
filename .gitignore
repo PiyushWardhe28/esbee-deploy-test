@@ -8,10 +8,14 @@ pnpm-debug.log*
 lerna-debug.log*
 
 # Node modules
+node_modules/
 Frontend/node_modules/
-Fackend/node_modules/
+Backend/node_modules/  # Fixed typo: "Fackend" → "Backend"
 
 # Environment variables
+.env
+.env.local
+.env.*.local
 Frontend/.env
 Frontend/.env.local
 Frontend/.env.*.local
@@ -21,16 +25,20 @@ Backend/.env.*.local
 
 # Build output
 Frontend/dist/
+Frontend/build/
 Backend/dist/
 
+# Uploads directory (important for security!)
+uploads/
+Backend/uploads/
+
 # Editor directories and files
-.vscode/*
+.vscode/
 !.vscode/extensions.json
-.idea
+.idea/
 .DS_Store
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
-node_modules

@@ -12,7 +12,7 @@ const useFeasibilityStudyRemarks = (projectId, specificationType) => {
         try {
             let token = localStorage.getItem('token');
             if (!token) token = sessionStorage.getItem('token');
-            const response = await axios.get('http://localhost:5000/api/remarks/feasibility-study/all', {
+            const response = await axios.get('/api/remarks/feasibility-study/all', {
                 params: { specificationType, projectId },
                 headers: {
                     'Authorization': `Bearer ${token}`
@@ -43,7 +43,7 @@ const useFeasibilityStudyRemarks = (projectId, specificationType) => {
             let token = localStorage.getItem('token');
             if (!token) token = sessionStorage.getItem('token');
             if (!token) throw new Error('Not authenticated');
-            await axios.post('http://localhost:5000/api/remarks/feasibility-study', {
+            await axios.post('/api/remarks/feasibility-study', {
                 specificationType,
                 remark: remarkText,
                 projectId,
@@ -76,7 +76,7 @@ const useFeasibilityStudyRemarks = (projectId, specificationType) => {
         try {
             let token = localStorage.getItem('token');
             if (!token) token = sessionStorage.getItem('token');
-            await axios.delete(`http://localhost:5000/api/remarks/feasibility-study/${id}?activityId=${projectId}`, {
+            await axios.delete(`/api/remarks/feasibility-study/${id}?activityId=${projectId}`, {
                 headers: { 'Authorization': `Bearer ${token}` }
             });
             toast.success('Remark deleted.', { position: 'top-center', autoClose: 1200 });
@@ -97,7 +97,7 @@ const useFeasibilityStudyRemarks = (projectId, specificationType) => {
         try {
             let token = localStorage.getItem('token');
             if (!token) token = sessionStorage.getItem('token');
-            await axios.put(`http://localhost:5000/api/remarks/feasibility-study/${id}`, { 
+            await axios.put(`/api/remarks/feasibility-study/${id}`, { 
                 remark: newText,
                 activityId: projectId // Add activityId for frozen check
             }, {

@@ -21,11 +21,11 @@ const ProjectFollowUpPage = () => {
     const fetchProjects = async () => {
         try {
             setLoading(true);
-            const response = await axios.get('http://localhost:5000/api/projects');
+            const response = await axios.get('/api/projects');
             const projectsWithActivities = await Promise.all(
                 response.data.map(async (project) => {
                     try {
-                        const activitiesResponse = await axios.get(`http://localhost:5000/api/projects/${project._id}/activities`);
+                        const activitiesResponse = await axios.get(`/api/projects/${project._id}/activities`);
                         return {
                             ...project,
                             activities: activitiesResponse.data
@@ -110,7 +110,7 @@ const ProjectFollowUpPage = () => {
         }
         try {
             setSendingAlert(prev => ({ ...prev, [projectId]: true }));
-            const url = `http://localhost:5000/api/projects/${projectId}/send-alert`;
+            const url = `/api/projects/${projectId}/send-alert`;
             console.log('Sending alert to URL:', url, 'with projectId:', projectId);
             const response = await axios.post(url, {
                 engineerEmail,
